@@ -96,6 +96,6 @@ report.exclude_lines = [
   "raise NotImplementedError",
   "raise RuntimeError",
   "raise TypeError",
-  "raise ValueError"
+  "raise ValueError",
 ]
 report.format = "markdown"
