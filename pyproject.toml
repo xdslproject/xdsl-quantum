@@ -33,7 +33,7 @@ dev = [
   "basedpyright==1.40.2",
   "filecheck==1.0.6",
   "lit<24",
-  "prek~=0.5.0",
+  "prek~=0.6.0",
   "psutil",
   "pytest>=8.3.4",
   "pytest-cov",
