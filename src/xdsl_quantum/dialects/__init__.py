@@ -31,6 +31,11 @@ def get_all_dialects() -> dict[str, Callable[[], Dialect]]:
 
         return QIR
 
+    def get_qref():
+        from xdsl_quantum.dialects.qref import Qref
+
+        return Qref
+
     def get_qssa():
         from xdsl_quantum.dialects.qssa import Qssa
 
@@ -52,6 +57,7 @@ def get_all_dialects() -> dict[str, Callable[[], Dialect]]:
         "measure": get_measure,
         "pauli": get_pauli,
         "qir": get_qir,
+        "qref": get_qref,
         "qssa": get_qssa,
         "qu": get_qu,
         "stim": get_stim,
