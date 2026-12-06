@@ -1,4 +1,5 @@
-from typing import ClassVar, Sequence
+from collections.abc import Sequence
+from typing import ClassVar
 
 from xdsl.dialects.builtin import i1
 from xdsl.ir import Dialect, Operation, SSAValue
@@ -12,7 +13,6 @@ from xdsl.irdl import (
     prop_def,
     result_def,
     var_operand_def,
-    var_result_def,
 )
 
 from xdsl_quantum.dialects.qu import RefType
