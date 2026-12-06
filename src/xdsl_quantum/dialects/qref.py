@@ -1,4 +1,4 @@
-from typing import ClassVar
+from typing import ClassVar, Sequence
 
 from xdsl.dialects.builtin import i1
 from xdsl.ir import Dialect, Operation, SSAValue
@@ -28,7 +28,7 @@ class GateOp(IRDLOperation):
     """
     QRef Gate Operation.
     This operation takes optional classical inputs and returns no classical outputs.
-    As it is a QRef operation, the number of input and output qubits must be equal.
+    As it is a QRef operation, it returns no output qubits.
     """
 
     name = "qref.gate"
@@ -50,13 +50,14 @@ class GateOp(IRDLOperation):
         self,
         gate: QuantumOperationAttribute,
         *in_qubits: SSAValue | Operation,
+        params: Sequence[SSAValue | Operation] = (),
     ):
         super().__init__(
-            operands=(in_qubits),
+            operands=(params, in_qubits),
             properties={
                 "gate": gate,
             },
-            result_types=((RefType(),) * len(in_qubits),),
+            result_types=(),
         )
 
 
@@ -83,14 +84,14 @@ class MeasureOp(IRDLOperation):
         self,
         gate: MeasurementAttribute,
         *in_qubits: SSAValue | Operation,
-        params: tuple[SSAValue | Operation, ...] = (),
+        params: Sequence[SSAValue | Operation] = (),
     ):
         super().__init__(
             operands=(params, in_qubits),
             properties={
                 "gate": gate,
             },
-            result_types=(i1, (RefType(),) * len(in_qubits)),
+            result_types=[i1],
         )
 
 
