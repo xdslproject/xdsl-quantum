@@ -1,3 +1,4 @@
+from collections.abc import Sequence
 from typing import ClassVar
 
 from xdsl.dialects.builtin import i1
@@ -52,9 +53,10 @@ class GateOp(IRDLOperation):
         self,
         gate: QuantumOperationAttribute,
         *in_qubits: SSAValue | Operation,
+        params: Sequence[SSAValue | Operation] = (),
     ):
         super().__init__(
-            operands=(in_qubits),
+            operands=(params, in_qubits),
             properties={
                 "gate": gate,
             },
@@ -86,7 +88,7 @@ class MeasureOp(IRDLOperation):
         self,
         gate: MeasurementAttribute,
         *in_qubits: SSAValue | Operation,
-        params: tuple[SSAValue | Operation, ...] = (),
+        params: Sequence[SSAValue | Operation] = (),
     ):
         super().__init__(
             operands=(params, in_qubits),
