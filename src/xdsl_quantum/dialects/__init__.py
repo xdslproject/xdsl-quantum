@@ -16,6 +16,11 @@ def get_all_dialects() -> dict[str, Callable[[], Dialect]]:
 
         return Gate
 
+    def get_ket():
+        from xdsl_quantum.dialects.ket import Ket
+
+        return Ket
+
     def get_measure():
         from xdsl_quantum.dialects.measure import Measure
 
@@ -54,6 +59,7 @@ def get_all_dialects() -> dict[str, Callable[[], Dialect]]:
     return {
         "angle": get_angle,
         "gate": get_gate,
+        "ket": get_ket,
         "measure": get_measure,
         "pauli": get_pauli,
         "qir": get_qir,
